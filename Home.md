@@ -1,0 +1,1 @@
+Welcome to the Capstone_Springboard_Intermediate_Python wiki!
