@@ -4,7 +4,7 @@
 Hourly meteorological data (temp, humidity, wind speed/direction) from the National Climatic Data Center for Copper Mountain, Co station: https://www.ncdc.noaa.gov/isd 
 Daily Snowfall data from the National Resource Conservation Service for Copper Mountain, CO station: ( https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415)
  
-    2.) Problem to solve: Air Quality in Denver is important information for the public to know, especially persons with health concerns.  Accurate local air quality forecasts are important – forecasting local conditions using past trends could be a method to do this. 
+2.) Problem to solve: Air Quality in Denver is important information for the public to know, especially persons with health concerns.  Accurate local air quality forecasts are important – forecasting local conditions using past trends could be a method to do this. 
     How:  Utilize multi-year daily ozone data from a Denver monitoring station and concurrent hourly data at a nearby meteorological station to predict daily ozone air quality using machine learning or statistical techniques 
     Data Sources: 
 Daily ozone data measurements for Denver area montior: https://www.epa.gov/outdoor-air-quality-data https://www.epa.gov/outdoor-air-quality-data 
