@@ -1,7 +1,6 @@
 1.) **Problem to solve:**  Ski resort operations are very dependent on snow forecasts.  Accurate forecasts that are unique to a ski resort based on local meteorological conditions could be beneficial financially to the resort. 
-    **How:** Utilize Copper Mountain, CO hourly meteorology data, along with nearby concurrent daily SNOTEL snowfall data to forecast how much snow will fall in a given day using machine learning or statistical techniques 
-    Data Sources:     
-Hourly meteorological data (temp, humidity, wind speed/direction) from the National Climatic Data Center for Copper Mountain, Co station: https://www.ncdc.noaa.gov/isd 
+ **How:** Utilize Copper Mountain, CO hourly meteorology data, along with nearby concurrent daily SNOTEL snowfall data to forecast how much snow will fall in a given day using machine learning or statistical techniques
+**Data Sources:** Hourly meteorological data (temp, humidity, wind speed/direction) from the National Climatic Data Center for Copper Mountain, Co station: https://www.ncdc.noaa.gov/isd 
 Daily Snowfall data from the National Resource Conservation Service for Copper Mountain, CO station: ( https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415)
  
 2.) **Problem to solve:** Air Quality in Denver is important information for the public to know, especially persons with health concerns.  Accurate local air quality forecasts are important – forecasting local conditions using past trends could be a method to do this. 
