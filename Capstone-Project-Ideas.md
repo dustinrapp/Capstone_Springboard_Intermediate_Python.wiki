@@ -10,5 +10,5 @@ Hourly meteorological data (temp, humidity, wind speed/direction) for Denver, CO
  
 **3.)** **Problem to solve:** Flood potential is very important for those living in flood plains.  Accurately being able to predict severity of floods gives people time to prepare.  
 **How:** Utilize multi-year records of hourly meteorological data to and concurrent daily river stage based at nearby river stage gage along with machine learning or statistical techniques to forecast river stage.  
-**Data Sources: **  Daily River Stage Measurements from US Geological Survey (USGS) for Chester, IL: https://waterdata.usgs.gov/il/nwis/dv/?site_no=07020500&agency_cd=USGS&amp;referred_module=sw 
+**Data Sources:**  Daily River Stage Measurements from US Geological Survey (USGS) for Chester, IL: https://waterdata.usgs.gov/il/nwis/dv/?site_no=07020500&agency_cd=USGS&amp;referred_module=sw 
 Hourly meteorological data (temp, humidity, wind speed/direction) for Sparta, IL from the National Climatic Data Center: https://www.ncdc.noaa.gov/isd 
