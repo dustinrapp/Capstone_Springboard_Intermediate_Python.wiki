@@ -23,6 +23,6 @@ The Lite ISD data will be obtained as this dataset contains easily readable colu
 Snowfall data from the NRCS Copper Mountain, CO station will be downloaded in csv format from the NRCS website:  _https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415_
 
 ## DELIVERABLES  
-Deliverables will include documented code on a Git Repository or Juypter notebook, along with a powerpoint slide deck which describes the project and results of the 
+Deliverables will include documented code on a Git Repository or Juypter notebook, along with a powerpoint slide deck which describes the project and results of the study.
 
 ***
