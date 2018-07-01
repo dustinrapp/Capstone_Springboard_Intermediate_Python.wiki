@@ -1,5 +1,5 @@
 # Capstone Project Proposal for Springboard’s Intermediate Python for Data Science
-**## PROBLEM  **
+## PROBLEM  
 Ski Resort operations are optimized by accurate snowfall forecasts. However, complex terrain in mountainous areas often make predicting snowfall difficult with prognostic weather models. With accurate snow forecasts, ski resorts can optimize their snowfall making, grooming, and snow removal operations if given advance notice.  An accurate snowfall forecast, even for a small segment of the mountain may assist the ski resorts operation. 
 
 ## **HYPOTHESIS  **
