@@ -22,6 +22,8 @@ Hourly data for each station was downloaded for years 2005-2017 for each station
 
 
 **Table 1 - Meteorological Variables and Data Cpature by snow season**  
+  
+  
 | Left-aligned | Center-aligned | Right-aligned |
 | :---         |     :---:      |          ---: |
 | git status   | git status     | git status    |
@@ -29,7 +31,9 @@ Hourly data for each station was downloaded for years 2005-2017 for each station
 
 
 
+
 **Table 2 - Data Source**  
+  
 | Left-aligned | Center-aligned | Right-aligned |
 | :---         |     :---:      |          ---: |
 | git status   | git status     | git status    |
