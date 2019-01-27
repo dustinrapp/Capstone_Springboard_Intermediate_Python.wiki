@@ -1,0 +1,1 @@
+![](C:\Users\RAPP\Pictures\Shelf_Solitude_Lake\100CANON\IMG_0010.JPG)
