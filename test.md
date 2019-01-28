@@ -7,7 +7,11 @@
 
 ## Introduction
 ***
-Complex terrain in mountainous areas often make predicting snowfall difficult with prognostic weather models - especially on specific slopes or mountainsides where extremely localized air flows may complicate such forecasts.  With accurate snow forecasts, ski resorts can optimize their snowfall making, grooming, and snow removal operations if given advance notice. An accurate snowfall forecast, even for a small segment of the mountain may assist a ski resort's operation.  The goal of this study is to get a glimpse into the potential of utilizing a ordinary linear systems model with freely available surface and meteorological data to predict snowfall on a slope at Copper Mountain Ski Resort in Colorado.
+Complex terrain in mountainous areas often make predicting snowfall difficult with prognostic weather models - especially on specific slopes or mountainsides where extremely localized air flows may complicate such forecasts.  With accurate snow forecasts, ski resorts can optimize their snowfall making, grooming, and snow removal operations if given advance notice. An accurate snowfall forecast, even for a small segment of the mountain may assist a ski resort's operation.  The goal of this study is to get a glimpse into the potential of utilizing a ordinary linear systems model with freely available surface and meteorological data to predict snowfall on a slope at Copper Mountain Ski Resort in Colorado.  A map showing the Copper Mountain SNOTEL site and the meteorological sites used in this assessment is shown in **Figure 1**  
+  
+**Insert Figure 1**  
+  
+
 
 ![](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/temp/SNWD_12hrSNOWFALL_2005.png)
 
@@ -21,10 +25,10 @@ Hourly data for each station was downloaded for years 2005-2017 for each station
 
 
 
-**Table 1 - Meteorological Variables and Data Cpature by snow season**  
+**Table 1 - Available Meteorological Variables by Station**  
   
   
-| Left-aligned | Center-aligned | Right-aligned |
+| SNOTEL       | LXV ASOS      | KJGT Upper AIR|
 | :---         |     :---:      |          ---: |
 | git status   | git status     | git status    |
 | git diff     | git diff       | git diff      |  
@@ -38,3 +42,19 @@ Hourly data for each station was downloaded for years 2005-2017 for each station
 | :---         |     :---:      |          ---: |
 | git status   | git status     | git status    |
 | git diff     | git diff       | git diff      |  
+  
+
+A box plot showing snowfall statistics and number of snowfall events >=3"  for each yearis shown **Figure 2** below.  
+
+**Insert Figure 2**  
+  
+
+
+## Linear Regression Analysis  
+
+To assess prediction potential for each variable for a Ordinary Least Squares model, a linear regresssion model was performed on each dataset.  an assesment of R square values, along with p values were made for all variables.  A table showing results from this analysis are shown in **Table 3**.  Note that the variables with the best fits are dewpoint, 
+
+## OLS analysis using near field surface meteorological variables  
+
+##  OLS analysis using near field surface meteorological + upper air variables  
+
