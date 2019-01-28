@@ -23,9 +23,11 @@ The Copper Mountain ski resort is unique as there is an official SNOTEL National
 
 Hourly data for each station was downloaded for years 2005-2017 for each station. Data Capture for each snow season is found in **Table 1**. Data sources for each station are found in **Table 2**.  Hourly surface data from each station was organized into timeseries dataframes with UTM timestamps an inspected. Any anomalous readings were discarded.  Missing data up to three hours was interpolated.  Due to the sensitivity of the SNOTEL snow depth measurement to extrenal forces (e.g. debris, air pressure), snow depth data from the SNOTEL site appeared noisy for smaller snowstorms (i.e. less then 3 inches). To minimize the small scale pertubations, 12 hour snowfall totals were estimated at 00:00 UTC and 12:00 UTC and only 12-hr snowfall events where greater then or equal to 3 inches occurred were utilized.
 
+<font size="+10">Description</font>  
 
+shareimprove this answer
 
-**Table 1 - Available Meteorological Variables by Station**  
+**Table 1 - Available[^1] Meteorological Variables by Station[^foo].**  
   
   
 | SNOTEL       | LXV ASOS      | KJGT Upper AIR|
@@ -33,16 +35,26 @@ Hourly data for each station was downloaded for years 2005-2017 for each station
 | git status   | git status     | git status    |
 | git diff     | git diff       | git diff      |  
 
+[^foo]: This is the footnote content.
+[^1]: "This is the footnote content."
 
+<a name="myfootnote1">1</a>: Footnote content goes here
+Then reference it at some other place in the document like this
 
+<sup>[1](#myfootnote1)</sup>
+shareimprove this answer  
+<a name="myfootnote1">1</a>: Footnote content goes here
+Then reference it at some other place in the document like this
 
-**Table 2 - Data Source**  
+<sup>[1](#myfootnote1)</sup>
+shareimprove this answer
+**Table 2 - Data Source<sup>1</sup>**  
   
 | Left-aligned | Center-aligned | Right-aligned |
 | :---         |     :---:      |          ---: |
 | git status   | git status     | git status    |
 | git diff     | git diff       | git diff      |  
-  
+<sup>1</sup>  test test  
 
 A box plot showing snowfall statistics and number of snowfall events >=3"  for each yearis shown **Figure 2** below.  
 
@@ -54,7 +66,12 @@ A box plot showing snowfall statistics and number of snowfall events >=3"  for e
 
 To assess prediction potential for each variable for a Ordinary Least Squares model, a linear regresssion model was performed on each dataset.  an assesment of R square values, along with p values were made for all variables.  A table showing results from this analysis are shown in **Table 3**.  Note that the variables with the best fits are dewpoint, 
 
-## OLS analysis using near field surface meteorological variables  
+## Ordinary Least Squares (OLS) Analysis  
+Utilizing the statsmodel api with the meteorological datasets, the OLS function was utilized to determine best fit parameters for a OLS model.  To train the model, the last 10 years (2008-2017) of the meteorological datasets were used.  The first two years of meteorological data (2006-2007) was used as the test test  set.  Two different analyses were performed - one only utilizing surface meteorological variables, and the other utilizing both upper air and surface variables.  A forward stepwise approach was used using the adjusted R squared value as the metric to determine the best combination of coefficient. To perform forward stepwise iternations,  model was first fitted containing a single predictors.  Predictors are then added to the model, one at the time. The adjusted R squared value is calcuated at each step, and the variable that gave the greatest additional improvement to the fit is added to the model.  At the end of the steps, the combination of predictors which gave the highest predictive value to the model will have been found.
+
+It was observed that instability in the model arose whenver variables with low data capture wer
+## OLS analysis using near field surface meteorological variables.
+  
 
 ##  OLS analysis using near field surface meteorological + upper air variables  
 
