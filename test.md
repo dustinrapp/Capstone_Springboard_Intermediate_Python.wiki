@@ -75,7 +75,7 @@ shareimprove this answer
 A box plot showing snowfall statistics and number of snowfall events >=3"  for each yearis shown **Figure 2** below.  
 
 **Insert Figure 2**  
-![](C:\Users\RAPP\Documents\Capstone\Projects\milestone_capstone_figs\snowdepth_snowfall.png)
+![](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/tree/master/Projects/milestone_capstone_figs)
   
 
 
