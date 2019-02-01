@@ -24,6 +24,9 @@ A map showing the Copper Mountain SNOTEL site and the meteorological sites used 
 **Insert Figure 1 - Map of Locations**  
   
 ![KXLV](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/figs/KLXV.png)
+  
+
+***
 
 
 **Table 1 - Meteorological Variables by Station[^foo].**  
@@ -35,6 +38,9 @@ A map showing the Copper Mountain SNOTEL site and the meteorological sites used 
 |               | Wind Speed     | Wind Speed     |  
 |               | Wind Direction | Wind Direction | 
 |               | Cloud Cover    | Cloud Cover    | 
+  
+
+***
 
 **Table 2 - Sources of Meteorological Data.** 
 
@@ -65,6 +71,10 @@ Because only 00:00 and 12:00 snowfall observations were utilized in the analysis
 
 
 A table showing the total number of snowfall events, along with mean and max snowfall for each year is found in **Table 3**.  A timeseries plot showing the snowdepth, along with these snowfall events is found in **Figure 2**.
+  
+
+***
+
 
 **Table 3  Statistics on Snowfall Events To be Used in Analysis**  
 
@@ -81,17 +91,25 @@ A table showing the total number of snowfall events, along with mean and max sno
 |   2015 |                                24 |   4.125   |   8   |
 |   2016 |                                31 |   4.93548 |  16   |
 |   2017 |                                26 |   4.61538 |  16   |
+  
+
+***
 
 **Insert Figure 2  Timeseries of snow depth and snowfall events**  
  
 
 
-![alt text](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/figs/snowdepth_snowfall.png, width = "100")
+![alt text](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/figs/snowdepth_snowfall.png)
 
 
 ## Linear Regression Analysis  
 
 To assess snowfall prediction potential with Ordinary Least Squares model, a linear regresssion analysis was performed on each dataset.  For each potential variable, data was plotted against snowfall amounts which would occur over the next 12 hours.    Slope, standard error, R square values, along with p values were calculated for all variables.  A table showing results from this analysis are shown in **Table 3**.  Note that the variables with the best predictive capabilities are dewpoint, KCCU Wind Speed, and pressure changes. While the R values are not noteably high (all are less then 0.2), p values for dewpoint, 12-hr pressure change are less then 0.05, indicating that there may be some predictive skill with an OLS model.
+  
+
+***
+
+**Table 3 - Output statistics from Linear Regression Analysis**  
 
 |                                                |   Slope |   Std Error |   R Value |   P-value |   % Missing |
 |------------------------------------------------|---------|-------------|-----------|-----------|-------------|
