@@ -13,7 +13,7 @@ A map showing the Copper Mountain SNOTEL site and the meteorological sites used 
   
 **Insert Figure 1 - Map of Locations**  
   
-
+![KXLV](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/tree/master/Projects/milestone_capstone_figs/KLXV.png)
 
 ![](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/temp/SNWD_12hrSNOWFALL_2005.png)
 
