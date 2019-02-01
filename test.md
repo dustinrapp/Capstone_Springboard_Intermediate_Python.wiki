@@ -75,18 +75,19 @@ shareimprove this answer
 A box plot showing snowfall statistics and number of snowfall events >=3"  for each yearis shown **Figure 2** below.  
 
 **Insert Figure 2**  
+![](C:\Users\RAPP\Documents\Capstone\Projects\milestone_capstone_figs\snowdepth_snowfall.png)
   
 
 
 ## Linear Regression Analysis  
 
-To assess prediction potential for each variable for a Ordinary Least Squares model, a linear regresssion model was performed on each dataset.  an assesment of R square values, along with p values were made for all variables.  A table showing results from this analysis are shown in **Table 3**.  Note that the variables with the best fits are dewpoint, 
+To assess prediction potential for each variable for a Ordinary Least Squares model, a linear regresssion model was performed on each dataset.  an assesment of R square values, along with p values were made for all variables.  A table showing results from this analysis are shown in **Table 3**.  Note that the variables with the best predictive capabilities are dewpoint, KCCU Wind Speed, and pressure changes. 
 
 
 
 |                                                |   Slope |   Std Error |   R Value |   P-value |   % Missing |
 |------------------------------------------------|---------|-------------|-----------|-----------|-------------|
-| KCCU Temperature                             |   0.01  |       0.033 |     0.063 |     0.277 |       0     |
+| KCCU Temperature                               |   0.01  |       0.033 |     0.063 |     0.277 |       0     |
 | KCCU Temperature                               |   0.012 |       0.033 |     0.067 |     0.31  |       0.228 |
 | KCCU Dewpoint                                  |   0.017 |       0.033 |     0.166 |     0.012 |       0.228 |
 | KCCU Wind Direction                            |   0.024 |       0.002 |     0.042 |     0.528 |       0.248 |
@@ -99,6 +100,8 @@ To assess prediction potential for each variable for a Ordinary Least Squares mo
 | KLXV Wind Direction                            |  -0.007 |       0.001 |    -0.061 |     0.296 |       0     |
 | KLXV Wind Speed                                |   0.002 |       0.055 |     0.002 |     0.975 |       0     |
 | KLXV Cloud Cover                               |   0.007 |       0.059 |     0.123 |     0.137 |       0.5   |
+| KLXV 12hr Pressure Change                      |  -0.051 |       0.024 |    -0.121 |     0.037 |       0.003 |
+
 
 
 ## Ordinary Least Squares (OLS) Analysis  
