@@ -58,6 +58,7 @@ shareimprove this answer
 
 |   Year |   Number 12hr Snowfall Events >=3 |      Mean |   Max |
 |--------|-----------------------------------|-----------|-------|
+| :---:  |                :---:              |   :---:   | :---: |
 |   2006 |                                25 |   4.8     |  11   |
 |   2007 |                                28 |   3.96429 |   6.5 |
 |   2008 |                                27 |   4.46296 |   8   |
@@ -80,6 +81,25 @@ A box plot showing snowfall statistics and number of snowfall events >=3"  for e
 ## Linear Regression Analysis  
 
 To assess prediction potential for each variable for a Ordinary Least Squares model, a linear regresssion model was performed on each dataset.  an assesment of R square values, along with p values were made for all variables.  A table showing results from this analysis are shown in **Table 3**.  Note that the variables with the best fits are dewpoint, 
+
+
+
+|                                                |   Slope |   Std Error |   R Value |   P-value |   % Missing |
+|------------------------------------------------|---------|-------------|-----------|-----------|-------------|
+| KCCU Temperature                             |   0.01  |       0.033 |     0.063 |     0.277 |       0     |
+| KCCU Temperature                               |   0.012 |       0.033 |     0.067 |     0.31  |       0.228 |
+| KCCU Dewpoint                                  |   0.017 |       0.033 |     0.166 |     0.012 |       0.228 |
+| KCCU Wind Direction                            |   0.024 |       0.002 |     0.042 |     0.528 |       0.248 |
+| KCCU Wind Speed                                |   0.03  |       0.037 |     0.128 |     0.055 |       0.248 |
+| KCCU Cloud Cover                               |  -0.077 |       0.09  |     0.151 |     0.107 |       0.614 |
+| SNOTEL Temperature                             |  -0.015 |       0.033 |     0.063 |     0.277 |       0     |
+| KLXV Temperature                               |  -0.006 |       0.026 |     0.063 |     0.276 |       0     |
+| KLXV Dewpoint                                  |  -0.007 |       0.032 |     0.132 |     0.023 |       0     |
+| KLXV Pressure                                  |  -0.001 |       0.016 |    -0.045 |     0.443 |       0.003 |
+| KLXV Wind Direction                            |  -0.007 |       0.001 |    -0.061 |     0.296 |       0     |
+| KLXV Wind Speed                                |   0.002 |       0.055 |     0.002 |     0.975 |       0     |
+| KLXV Cloud Cover                               |   0.007 |       0.059 |     0.123 |     0.137 |       0.5   |
+
 
 ## Ordinary Least Squares (OLS) Analysis  
 Utilizing the statsmodel api with the meteorological datasets, the OLS function was utilized to determine best fit parameters for a OLS model.  To train the model, the last 10 years (2008-2017) of the meteorological datasets were used.  The first two years of meteorological data (2006-2007) was used as the test test  set.  Two different analyses were performed - one only utilizing surface meteorological variables, and the other utilizing both upper air and surface variables.  A forward stepwise approach was used using the adjusted R squared value as the metric to determine the best combination of coefficient. To perform forward stepwise iternations,  model was first fitted containing a single predictors.  Predictors are then added to the model, one at the time. The adjusted R squared value is calcuated at each step, and the variable that gave the greatest additional improvement to the fit is added to the model.  At the end of the steps, the combination of predictors which gave the highest predictive value to the model will have been found.
