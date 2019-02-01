@@ -23,7 +23,7 @@ A map showing the Copper Mountain SNOTEL site and the meteorological sites used 
   
 **Insert Figure 1 - Map of Locations**  
   
-![KXLV](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/tree/master/Projects/milestone_capstone_figs/KLXV.png)
+![KXLV](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/figs/KLXV.png)
 
 
 **Table 1 - Meteorological Variables by Station[^foo].**  
@@ -86,7 +86,7 @@ A table showing the total number of snowfall events, along with mean and max sno
  
 
 
-![alt text](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/tree/master/Projects/milestone_capstone_figs/snowdepth_snowfall.png)
+![alt text](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/figs/snowdepth_snowfall.png, width = "100")
 
 
 ## Linear Regression Analysis  
