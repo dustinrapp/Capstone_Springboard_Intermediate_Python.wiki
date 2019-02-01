@@ -1,13 +1,16 @@
+## Milestone Capstone:  
 # Utilizing Meteorological Data with Supervised Learning to Predict Snowfall at Ski Resort
 **By Dustin Rapp**  
-**for partial fulfillment of requirements for Springboard's Certificate in Intermediate Data Science: Python**
 
 --  
 --  
 
 ## Introduction
 ***
-Complex terrain in mountainous areas often make predicting snowfall difficult with prognostic weather models - especially on specific slopes or mountainsides where extremely localized air flows may complicate such forecasts.  With accurate snow forecasts, ski resorts can optimize their snowfall making, grooming, and snow removal operations if given advance notice. An accurate snowfall forecast, even for a small segment of the mountain may assist a ski resort's operation.  The goal of this study is to get a glimpse into the potential of utilizing a ordinary linear systems model with freely available surface and meteorological data to predict snowfall on a slope at Copper Mountain Ski Resort in Colorado.  Copper Mountain Ski Resort may be especially interested in such a predictive model because of the unique access to government funded meteorological data being recorded near or onsite to their resort.  
+Complex terrain in mountainous areas often make predicting snowfall difficult with prognostic weather models - especially on specific slopes or mountainsides where extremely localized air flows may complicate such forecasts.  With accurate snow forecasts, ski resorts can optimize their snowfall making, grooming, and snow removal operations if given advance notice. An accurate snowfall forecast, even for a small segment of the mountain may assist a ski resort's operation.  The goal of this study is to get a glimpse into the potential of utilizing a supervised learning techniques with freely available surface and meteorological data to predict snowfall on a slope at Copper Mountain Ski Resort in Colorado.  Copper Mountain Ski Resort may be especially interested in such predictive models because of the unique access to government funded meteorological data being recorded near or onsite to their resort.  
+
+The purpose of this report is to discuss data to be utilized and make general assessment regarding how well a predictive model might perform. 
+
 
 
 ![](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/blob/master/temp/SNWD_12hrSNOWFALL_2005.png)
@@ -41,13 +44,25 @@ A map showing the Copper Mountain SNOTEL site and the meteorological sites used 
 |LXV ASOS | National Climatitic Data Center - ISHD Lite format (www.NCDC.gov)          |
 |KCCU AWOS| National Climatitic Data Center (ISHD format) (www.NCDC.gov)          |
 
-## Data Wrangling and Cleaning
+## Data and Wrangling Cleaning
 
-Hourly surface data from each station was organized into timeseries dataframes with UTM timestamps and inspected.  The NRCS dataset was in local time and was tranlated to UTM. Values in the Integrated Surface Hourly Data (ISHD) format did require some manipulation (e.g. divided by 10) to get values into typical units. Missing values (e.g. 9999 values) were tranlated to NaN values as well.  Missing data was linearly interpolated for time periods where 3 hours or less of data was missing.  The data was then plotted to see if there were any anomalous values.
+### Data Organization
+Hourly surface data from each station was organized into timeseries dataframes with UTM timestamps.  While the KCCU and KXLV datasets were already in UTM time, the NRCS dataset was in local time and was tranlated to UTM. Values in the Integrated Surface Hourly Data (ISHD) format did require some manipulation (e.g. divided by 10) to get values into typical units. Missing values (e.g. 9999 values) were tranlated to NaN values as well.  Missing data was linearly interpolated for time periods where 3 hours or less of data was missing.  The data was then plotted to see if there were any anomalous values.
 
-Some anomalous data was observed in the SNOTEL snow depth data.  OBviously anomalous readings (e.g. spikes in some of the snow depth data) were removed as well as extreme negative values.  
+Some anomalous data was observed in the SNOTEL snow depth data.  Pyhsically unrealistic readings (e.g. spikes in some of the snow depth data) were removed as well as extreme negative values.  
 
-As the snowdepth  data only includes snow depth data, snowfall was caluclated based on changes in snowdepth. Due to the sensitivity of the SNOTEL snow depth measurement to extrenal forces (e.g. debris, air pressure), snow depth data from the SNOTEL site appeared noisy for smaller snowstorms (i.e. less then 3 inches). To minimize the small scale pertubations, 12 hour snowfall totals were estimated at 00:00 UTC and 12:00 UTC and only 12-hr snowfall events where greater then or equal to 3 inches occurred were calculated.  
+The three individual dataframes were merged into a single timeseries dataframe with one value per variable each hour. 
+
+### Additional Calculations
+
+**Pressure**
+Changes in pressure are often a predictive indicator of weather conditions (i.e. pressure drops often accompany strong storm systems, a twelve hour pressure change variable was added to the datset.  This was calcuated by subtracting the 00:00 observation from the upcoming 12:00 observation.
+
+**Snowfall**
+As the SNOTEL data only includes snow depth data instead of snowfall data, snowfall was caluclated based on changes in snowdepth. Due to the sensitivity of the SNOTEL snow depth measurement to extrenal forces (e.g. debris, air pressure), snow depth data from the SNOTEL site appeared noisy for smaller snowstorms (i.e. less then 3 inches). To minimize the small scale pertubations, 12 hour snowfall totals were estimated at 00:00 UTC and 12:00 UTC and only 12-hr snowfall events where greater then or equal to 3 inches occurred were calculated.  The snowfall data was then added to meteorological dataframe.   
+
+Because only 00:00 and 12:00 snowfall observations were utilized in the analysis, all variables in the meteorological dataframe was reduced from hourly observations to twelve hour observations.  A new dataframe was created utilizing only 00:00 and 12:00 observations.
+
 
 A table showing the total number of snowfall events, along with mean and max snowfall for each year is found in **Table 3**.  A timeseries plot showing the snowdepth, along with these snowfall events is found in **Figure 2**.
 
@@ -68,6 +83,8 @@ A table showing the total number of snowfall events, along with mean and max sno
 
 **Insert Figure 2  Timeseries of snow depth and snowfall events**  
  
+
+
 ![alt text](https://github.com/dustinrapp/Capstone_Springboard_Intermediate_Python/tree/master/Projects/milestone_capstone_figs/snowdepth_snowfall.png)
 
 
@@ -94,11 +111,5 @@ To assess prediction potential for each variable for a Ordinary Least Squares mo
 
 
 
-## Ordinary Least Squares (OLS) Analysis  
-Utilizing the statsmodel api with the meteorological datasets, the OLS function was utilized to determine best fit parameters for a OLS model.  To train the model, the last 10 years (2008-2017) of the meteorological datasets were used.  The first two years of meteorological data (2006-2007) was used as the test test  set.  Two different analyses were performed - one only utilizing surface meteorological variables, and the other utilizing both upper air and surface variables.  A forward stepwise approach was used using the adjusted R squared value as the metric to determine the best combination of coefficient. To perform forward stepwise iternations,  model was first fitted containing a single predictors.  Predictors are then added to the model, one at the time. The adjusted R squared value is calcuated at each step, and the variable that gave the greatest additional improvement to the fit is added to the model.  At the end of the steps, the combination of predictors which gave the highest predictive value to the model will have been found.
-
-It was observed that instability in the model arose whenver variables with low data capture wer
-## OLS analysis using near field surface meteorological variables.
-  
-
-##  OLS analysis using near field surface meteorological + upper air variables  
+## Conclusion
+While not large, there are some significant relationshps between some meteorological variables and snowfall amount.  It is anticipated that there may be some predictive ability predicting snowfall amounts over the next twelve hours utilizing a very simple Ordinary Least Squares model hourly meteorological measurements at the top of that twelve hour period.  Additional data sources, such as upper air measurements could be utilized to improve preditive ability.  
