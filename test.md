@@ -9,7 +9,7 @@
 ***
 Complex terrain in mountainous areas often make predicting snowfall difficult with prognostic weather models - especially on specific slopes or mountainsides where extremely localized air flows may complicate such forecasts.  With accurate snow forecasts, ski resorts can optimize their snowfall making, grooming, and snow removal operations if given advance notice. An accurate snowfall forecast, even for a small segment of the mountain may assist a ski resort's operation.  The goal of this study is to get a glimpse into the potential of utilizing a ordinary linear systems model with freely available surface and meteorological data to predict snowfall on a slope at Copper Mountain Ski Resort in Colorado.  A map showing the Copper Mountain SNOTEL site and the meteorological sites used in this assessment is shown in **Figure 1**  
   
-**Insert Figure 1**  
+**Insert Figure 1 - Map of Locations**  
   
 
 
@@ -30,10 +30,13 @@ shareimprove this answer
 **Table 1 - Available[^1] Meteorological Variables by Station[^foo].**  
   
   
-| SNOTEL       | LXV ASOS      | KJGT Upper AIR|
-| :---         |     :---:      |          ---: |
-| git status   | git status     | git status    |
-| git diff     | git diff       | git diff      |  
+| SNOTEL        | LXV ASOS       | KJGT Upper AIR                                      |        
+|     :---:     |     :---:      |                        ---:                         |
+| Temperature   | Temperature    | 200, 250, 300, 400, 500 700, & 850mb Temperature    |
+| Snow Depth    | Dewpoint       | 200, 250, 300, 400, 500 700, & 850mbDewpoint        |
+|               | Wind Speed     | 200, 250, 300, 400, 500 700, & 850mb Wind Speed     |  
+|               | Wind Direction | 200, 250, 300, 400, 500 700, & 850mb Wind Direction | 
+|               | Presssure      | 200, 250, 300, 400, 500 700, & 850mb Heights        | 
 
 [^foo]: This is the footnote content.
 [^1]: "This is the footnote content."
@@ -52,8 +55,20 @@ shareimprove this answer
   
 | Left-aligned | Center-aligned | Right-aligned |
 | :---         |     :---:      |          ---: |
-| git status   | git status     | git status    |
-| git diff     | git diff       | git diff      |  
+
+|   Year |   Number 12hr Snowfall Events >=3 |      Mean |   Max |
+|--------|-----------------------------------|-----------|-------|
+|   2006 |                                25 |   4.8     |  11   |
+|   2007 |                                28 |   3.96429 |   6.5 |
+|   2008 |                                27 |   4.46296 |   8   |
+|   2009 |                                27 |   4.25309 |  13   |
+|   2010 |                                29 |   4.60345 |   9   |
+|   2011 |                                 0 | nan       | nan   |
+|   2012 |                                14 |   5.14286 |  10   |
+|   2013 |                                32 |   4.2875  |  12   |
+|   2015 |                                24 |   4.125   |   8   |
+|   2016 |                                31 |   4.93548 |  16   |
+|   2017 |                                26 |   4.61538 |  16   |
 <sup>1</sup>  test test  
 
 A box plot showing snowfall statistics and number of snowfall events >=3"  for each yearis shown **Figure 2** below.  
